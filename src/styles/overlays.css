@@ -1,0 +1,513 @@
+/* ============================================================
+   COTTBUS BOWLING — overlays.css
+   Nav bar, fullscreen menu, preloader, custom cursor.
+   Owned by the overlays module (nav.js / preloader.js / cursor.js).
+   z-scale (see base.css): menu 90 · nav 100 · preloader 1000 · cursor 1200
+   ============================================================ */
+
+/* ---------------------------------------------------------------- */
+/* NAV BAR                                                           */
+/* ---------------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding: 0.7rem var(--gutter);
+  padding-top: calc(0.7rem + env(safe-area-inset-top));
+  padding-left: calc(var(--gutter) + env(safe-area-inset-left));
+  padding-right: calc(var(--gutter) + env(safe-area-inset-right));
+}
+
+/* Glass surface + bottom hairline — faded in once past the hero */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(12, 14, 19, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-inout);
+}
+
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-inout);
+}
+
+.nav.is-scrolled::before,
+.nav.is-scrolled::after {
+  opacity: 1;
+}
+
+/* ---- Logo (official lockup) ---- */
+
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+
+.nav-logo:hover /* ---- Language switch (DE / EN) ---- */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.lang-switch button {
+  padding: 0.75rem 0.45rem;
+  color: var(--ink-faint);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.lang-switch button:hover {
+  color: var(--ink);
+}
+
+.lang-switch button.is-active {
+  color: var(--amber);
+}
+
+.lang-switch-sep {
+  color: var(--ink-faint);
+}
+
+.menu-meta .lang-switch {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* ---- Links row (desktop) ---- */
+
+.nav-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--ink);
+}
+
+/* Sliding scrollspy underline (positioned/scaled from nav.js) */
+.nav-ink {
+  position: absolute;
+  left: 0;
+  bottom: 0.45rem;
+  width: 1px;
+  height: 2px;
+  background: var(--amber);
+  border-radius: 1px;
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- CTA pill ---- */
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 99px;
+  background: var(--red);
+  color: var(--bg-0); /* dark on red clears AA at this small bold size */
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.nav-cta:hover {
+  background: var(--amber);
+  color: var(--bg-0);
+}
+
+.nav-cta-ico {
+  display: none;
+  line-height: 0;
+}
+
+/* ---- Burger ---- */
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.nav-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  transition: transform 0.35s var(--ease-inout), opacity 0.35s var(--ease-inout);
+}
+
+.nav-burger.is-open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav-burger.is-open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ---- Nav responsive ----
+   Six German labels + logo + CTA don't fit below ~1100px without
+   crushing the type, so the burger takes over below that. */
+
+@media (max-width: 1099.98px) {
+  .nav-links {
+    display: none;
+  }
+
+  /* the fullscreen menu carries its own language switch */
+  .nav > .lang-switch {
+    display: none;
+  }
+
+  .nav-burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-cta {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .nav-cta-label {
+    display: none;
+  }
+
+  .nav-cta-ico {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* FULLSCREEN MENU OVERLAY                                           */
+/* ---------------------------------------------------------------- */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(clamp(5rem, 12dvh, 7rem) + env(safe-area-inset-top))
+           calc(var(--gutter) + env(safe-area-inset-right))
+           calc(2.5rem + env(safe-area-inset-bottom))
+           calc(var(--gutter) + env(safe-area-inset-left));
+  /* near-opaque panel — a backdrop blur behind 88% black cost a full-screen
+     per-frame filter pass for a barely visible effect on weak GPUs */
+  background:
+    radial-gradient(60% 50% at 50% 112%, rgba(232, 163, 61, 0.09), transparent 70%),
+    rgba(7, 8, 11, 0.96);
+  overflow-y: auto;
+  overflow-x: clip;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.menu-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-links a {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  padding: 0.3rem 0;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 6.2vh, 4.25rem);
+  font-size: clamp(1.8rem, min(6.2dvh, 8.5vw), 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.menu-links a:hover {
+  color: var(--amber);
+}
+
+.menu-num {
+  flex: none;
+  min-width: 2ch;
+  font-size: 0.28em;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.menu-links a:hover .menu-num {
+  transform: translateX(0.4em);
+}
+
+.menu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: clamp(1.75rem, 5dvh, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.menu-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.menu-meta a:hover {
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------- */
+/* PRELOADER                                                         */
+/* ---------------------------------------------------------------- */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(2rem + env(safe-area-inset-top)) 2rem
+           calc(2rem + env(safe-area-inset-bottom));
+}
+
+.preloader-stage {
+  width: min(420px, 78vw);
+}
+
+.pl-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pl-lane {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.pl-ball-rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.pl-holes circle {
+  fill: var(--ink);
+}
+
+.pl-pin-body {
+  fill: var(--bg-0);
+  stroke: rgba(242, 239, 230, 0.9);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pl-pin-stripe {
+  stroke: var(--red);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.preloader-count {
+  position: absolute;
+  right: calc(var(--gutter) + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1;
+  color: var(--ink-faint);
+  transform-origin: 100% 100%;
+}
+
+.preloader-label {
+  position: absolute;
+  left: calc(var(--gutter) + env(safe-area-inset-left));
+  bottom: calc(2.1rem + env(safe-area-inset-bottom));
+}
+
+/* ---------------------------------------------------------------- */
+/* CUSTOM CURSOR                                                     */
+/* ---------------------------------------------------------------- */
+
+.cursor {
+  position: fixed;
+  top: -14px;
+  left: -14px;
+  z-index: 1200;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor-inner,
+.cursor-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cursor .c-disc {
+  transition: fill-opacity 0.25s var(--ease-out), stroke 0.25s var(--ease-out);
+}
+
+.cursor .c-rotor,
+.cursor .c-spec,
+.cursor .c-dot {
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.cursor .c-dot {
+  opacity: 0;
+}
+
+/* Over links/buttons: disc thins to an outlined ring + centered dot */
+.cursor.is-link .c-disc {
+  fill-opacity: 0.08;
+  stroke: rgba(232, 163, 61, 0.9);
+}
+
+.cursor.is-link .c-rotor,
+.cursor.is-link .c-spec {
+  opacity: 0;
+}
+
+.cursor.is-link .c-dot {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* ============================================================
+   WORDMARK — the lockup, used in the nav, preloader and footer.
+   Drawn in the display face rather than shipped as an image, so it
+   inherits the page's own type and colour tokens.
+   ============================================================ */
+
+.lockup {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.lockup em {
+  font-style: normal;
+  color: var(--uv-lite);
+}
+
+.lockup::after {
+  /* the split: a hairline that cuts the wordmark, like a 7-10 gap */
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 0.35em;
+  background: linear-gradient(90deg, var(--uv), transparent);
+}
+
+.nav-logo {
+  gap: 0.65rem;
+}
+
+.nav-logo-mark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.nav-logo:hover .nav-logo-mark {
+  transform: rotate(-18deg);
+}
+
+.preloader-label .lockup {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.footer-legal .lockup-sm {
+  font-size: 0.9375rem;
+}

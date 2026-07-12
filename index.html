@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Velvet Split — Roll hard. Drink slow. Stay late.</title>
+  <meta name="description" content="Eight lanes of 1974 maple in a Kreuzberg basement, with fourteen metres of bar in front of them. Bowling, cocktails and late lanes in Berlin." />
+  <meta name="theme-color" content="#08080c" />
+  <meta property="og:title" content="Velvet Split — Berlin" />
+  <meta property="og:description" content="A 1974 bowling basement in Kreuzberg that turned into a cocktail bar and never turned back." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      .cursor { display: none !important; }
+      /* main.js never runs, so the is-loading scroll lock must not apply */
+      body.is-loading { overflow: visible !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+
+  <!-- ============ AMBIENT BACKGROUND (base.css) — quiet, always moving ============ -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-a"></span>
+    <span class="ambient-orb ambient-orb-b"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ PRELOADER (owned by: preloader.js / overlays.css) ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-stage" data-fx="preloader"></div>
+    <div class="preloader-count"><span class="preloader-count-num">0</span></div>
+    <div class="preloader-label">
+      <span class="lockup">Velvet<em>Split</em></span>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR (owned by: cursor.js / overlays.css) ============ -->
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION (owned by: nav.js / overlays.css) ============ -->
+  <header class="nav" id="top">
+    <a class="nav-logo" href="#hero" aria-label="Velvet Split — back to top" data-i18n-aria="nav.logoAria" data-hover>
+      <svg class="nav-logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="var(--uv, #6e3bff)" />
+        <circle cx="12" cy="11" r="2.1" fill="var(--bg-0, #08080c)" />
+        <circle cx="19" cy="9.5" r="2.1" fill="var(--bg-0, #08080c)" />
+        <circle cx="17" cy="15.5" r="2.1" fill="var(--bg-0, #08080c)" />
+      </svg>
+      <span class="lockup">Velvet<em>Split</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#lanes" data-i18n="nav.lanes" data-hover>Lanes</a>
+      <a href="#prices" data-i18n="nav.prices" data-hover>Prices</a>
+      <a href="#afterdark" data-i18n="nav.afterdark" data-hover>After Dark</a>
+      <a href="#bar" data-i18n="nav.bar" data-hover>Bar &amp; Kitchen</a>
+      <a href="#league" data-i18n="nav.league" data-hover>League</a>
+      <a href="#hours" data-i18n="nav.hours" data-hover>Hours</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang-switch="en" data-hover>EN</button>
+      <span class="lang-switch-sep" aria-hidden="true">/</span>
+      <button type="button" data-lang-switch="de" data-hover>DE</button>
+    </div>
+    <a class="nav-cta" href="tel:+493055781907" data-i18n="nav.cta" data-hover data-magnetic>Book a lane</a>
+    <button class="nav-burger" type="button" aria-label="Open menu" data-i18n-aria="nav.burgerAria" aria-expanded="false" aria-controls="menu-overlay" data-hover>
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Fullscreen mobile / overlay menu (owned by: nav.js / overlays.css) -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true" data-lenis-prevent>
+    <nav class="menu-links" aria-label="Menu">
+      <a href="#lanes" data-hover><span class="menu-num">01</span><span data-i18n="nav.lanes">Lanes</span></a>
+      <a href="#prices" data-hover><span class="menu-num">02</span><span data-i18n="nav.prices">Prices</span></a>
+      <a href="#afterdark" data-hover><span class="menu-num">03</span><span data-i18n="nav.afterdark">After Dark</span></a>
+      <a href="#bar" data-hover><span class="menu-num">04</span><span data-i18n="nav.bar">Bar &amp; Kitchen</span></a>
+      <a href="#league" data-hover><span class="menu-num">05</span><span data-i18n="nav.league">League</span></a>
+      <a href="#hours" data-hover><span class="menu-num">06</span><span data-i18n="nav.hours">Hours</span></a>
+    </nav>
+    <div class="menu-meta">
+      <a href="tel:+493055781907" data-hover>+49 30 5578 1907</a>
+      <a href="mailto:play@velvetsplit.de" data-hover>play@velvetsplit.de</a>
+      <div class="lang-switch" role="group" aria-label="Language / Sprache">
+        <button type="button" data-lang-switch="en" data-hover>EN</button>
+        <span class="lang-switch-sep" aria-hidden="true">/</span>
+        <button type="button" data-lang-switch="de" data-hover>DE</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO — 3D scroll sequence (owned by: hero/HeroScene.js) ============ -->
+    <section class="hero" id="hero" aria-label="Intro — the ball rolls down the lane and smashes through the title" data-i18n-aria="hero.aria">
+      <canvas class="hero-canvas" id="hero-canvas"></canvas>
+      <div class="hero-ui">
+        <p class="hero-kicker" data-i18n="hero.kicker">Berlin · Kreuzberg · Eight lanes underground · Est. 1974</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Velvet</span>
+          <span class="hero-title-line">Split</span>
+        </h1>
+        <p class="hero-tag" data-i18n="hero.tag">Roll hard. Drink slow. Stay late.</p>
+        <div class="hero-hint" aria-hidden="true">
+          <span class="hero-hint-label" data-i18n="hero.hint">Take your run-up — scroll</span>
+          <span class="hero-hint-line"></span>
+        </div>
+      </div>
+      <div class="takeover" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 01 — THE BASEMENT (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-intro" id="lanes">
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">01</span><span data-i18n="lanes.kicker">The Basement</span></p>
+        <h2 class="headline headline-intro">
+          <span class="headline-line" data-i18n="lanes.h1">This is not a</span>
+          <span class="headline-line" data-i18n="lanes.h2">bowling alley.</span>
+          <span class="headline-line accent" data-i18n="lanes.h3">It's a bar with eight lanes at the end of it.</span>
+        </h2>
+        <div class="intro-copy">
+          <p data-i18n="lanes.copy">
+            Eight lanes of Canadian maple went into this basement in 1974, under a printing works
+            that doesn't print anything any more. We kept the lanes, kept the free-fall pinsetters,
+            kept the ball return that groans — and threw out everything else. Bowling is what you do
+            with your hands while you're here. The night is the point.
+          </p>
+          <ul class="intro-features" role="list">
+            <li data-i18n="lanes.f1">Free-fall pinsetters — no strings</li>
+            <li data-i18n="lanes.f2">Original 1974 maple</li>
+            <li data-i18n="lanes.f3">Fourteen-metre bar</li>
+            <li data-i18n="lanes.f4">Bumpers &amp; ramps</li>
+            <li data-i18n="lanes.f5">Resident DJ</li>
+            <li data-i18n="lanes.f6">Step-free from the courtyard</li>
+          </ul>
+        </div>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem">
+            <span class="stat-value" data-count="8">0</span>
+            <span class="stat-label" data-i18n="lanes.s1">Lanes</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-value" data-count="1974">0</span>
+            <span class="stat-label" data-i18n="lanes.s2">Maple laid</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-value" data-count="6">0</span>
+            <span class="stat-label" data-i18n="lanes.s3">Players per lane</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-value" data-count="220">0</span>
+            <span class="stat-label" data-i18n="lanes.s4">Guests, doors closed</span>
+          </div>
+        </div>
+        <div class="fx" data-fx="pins" aria-hidden="true"></div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Since&nbsp;1974&nbsp;—&nbsp;Eight&nbsp;Lanes&nbsp;—&nbsp;One&nbsp;Basement&nbsp;—&nbsp;Kreuzberg&nbsp;—&nbsp;Roll&nbsp;Hard&nbsp;—&nbsp;Drink&nbsp;Slow&nbsp;—&nbsp;Stay&nbsp;Late&nbsp;—&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 — PRICES (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-preise" id="prices">
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">02</span><span data-i18n="prices.kicker">Prices</span></p>
+        <h2 class="headline">
+          <span class="headline-line" data-i18n="prices.h1">Eight lanes. Three prices.</span>
+          <span class="headline-line accent" data-i18n="prices.h2">No surprises.</span>
+        </h2>
+        <p class="section-lede" data-i18n="prices.lede">
+          Per lane, per hour. Up to six people on a lane — split it however you like.
+        </p>
+        <div class="price-grid">
+          <article class="price-card" data-hover>
+            <h3 class="price-card-title" data-i18n="prices.c1t">Early Doors</h3>
+            <p class="price-card-when" data-i18n="prices.c1w">Tue–Thu until 18:00 · Sat &amp; Sun until 14:00</p>
+            <p class="price-card-value"><span class="price-num">29</span><span class="price-cur">€</span></p>
+            <p class="price-card-note" data-i18n="prices.perLane">per lane, per hour</p>
+          </article>
+          <article class="price-card price-card-featured" data-hover>
+            <h3 class="price-card-title" data-i18n="prices.c2t">Prime</h3>
+            <p class="price-card-when" data-i18n="prices.c2w">Tue–Thu from 18:00 · Sun after 14:00</p>
+            <p class="price-card-value"><span class="price-num">39</span><span class="price-cur">€</span></p>
+            <p class="price-card-note" data-i18n="prices.perLane">per lane, per hour</p>
+          </article>
+          <article class="price-card" data-hover>
+            <h3 class="price-card-title" data-i18n="prices.c3t">Peak</h3>
+            <p class="price-card-when" data-i18n="prices.c3w">Fri &amp; Sat from 18:00 · eves of holidays</p>
+            <p class="price-card-value"><span class="price-num">49</span><span class="price-cur">€</span></p>
+            <p class="price-card-note" data-i18n="prices.perLane">per lane, per hour</p>
+          </article>
+        </div>
+        <p class="price-footnote" data-i18n="prices.footnote">
+          Public holidays run Sunday rates. The evening before a holiday runs Saturday rates.
+        </p>
+        <div class="kids">
+          <h3 class="kids-title" data-i18n="prices.dealsTitle">The fine print people actually read</h3>
+          <ul class="kids-list" role="list">
+            <li class="kids-item" data-hover>
+              <span class="kids-desc" data-i18n="prices.k1">Shoe hire, sizes 28–50</span>
+              <span class="kids-dots" aria-hidden="true"></span>
+              <span class="kids-price">3,50&nbsp;€</span>
+            </li>
+            <li class="kids-item" data-hover>
+              <span class="kids-desc" data-i18n="prices.k2">Forgot your socks? Pairs at the counter</span>
+              <span class="kids-dots" aria-hidden="true"></span>
+              <span class="kids-price" data-i18n="prices.free">free</span>
+            </li>
+            <li class="kids-item" data-hover>
+              <span class="kids-desc" data-i18n="prices.k3">Power Hour — Tue–Thu 15:00–18:00, three hours unlimited, shoes in</span>
+              <span class="kids-dots" aria-hidden="true"></span>
+              <span class="kids-price">20,00&nbsp;€</span>
+            </li>
+            <li class="kids-item" data-hover>
+              <span class="kids-desc" data-i18n="prices.k4">Student Split — Wednesdays from 20:00, valid ID</span>
+              <span class="kids-dots" aria-hidden="true"></span>
+              <span class="kids-price">25,00&nbsp;€</span>
+            </li>
+            <li class="kids-item" data-hover>
+              <span class="kids-desc" data-i18n="prices.k5">Brunch &amp; Bowl — Sundays, 90 minutes bottomless, a lane and a pizza</span>
+              <span class="kids-dots" aria-hidden="true"></span>
+              <span class="kids-price">39,00&nbsp;€</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 — AFTER DARK (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-events" id="afterdark">
+      <div class="fx" data-fx="disco" aria-hidden="true"></div>
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">03</span><span data-i18n="dark.kicker">After Dark</span></p>
+        <h2 class="headline headline-neon">
+          <span class="headline-line" data-i18n="dark.h1">At 21:00</span>
+          <span class="headline-line accent" data-i18n="dark.h2">we kill the lights.</span>
+        </h2>
+        <p class="events-copy" data-i18n="dark.copy">
+          Blacklight on the pin deck, the lane edges running cyan, and a resident DJ in the corner
+          where the ball racks used to be. Friday and Saturday we go until three. One activity is
+          never enough. Neither is one drink.
+        </p>
+        <div class="events-grid">
+          <article class="event-card" data-hover>
+            <h3 data-i18n="dark.e1t">Late Lanes</h3>
+            <p data-i18n="dark.e1p">Fri &amp; Sat, 21:00–03:00. Blacklight bowling, residents on rotation, last game sold at 01:30.</p>
+          </article>
+          <article class="event-card" data-hover>
+            <h3 data-i18n="dark.e2t">Team Socials</h3>
+            <p data-i18n="dark.e2p">From ten people up you leave the hourly rate: lanes, a table, and a bartender who stays with you.</p>
+          </article>
+          <article class="event-card" data-hover>
+            <h3 data-i18n="dark.e3t">Birthdays</h3>
+            <p data-i18n="dark.e3p">Two lanes, a reserved booth, a bottle on ice, and a bar tab that stops where you tell it to.</p>
+          </article>
+          <article class="event-card" data-hover>
+            <h3 data-i18n="dark.e4t">Full Venue</h3>
+            <p data-i18n="dark.e4p">220 guests, eight lanes, the whole bar, our DJ or yours. Fourteen days' notice. Ask for Mira.</p>
+          </article>
+        </div>
+        <a class="btn btn-events" href="mailto:groups@velvetsplit.de?subject=Event%20enquiry" data-i18n="dark.cta" data-hover data-magnetic>Plan an event</a>
+      </div>
+    </section>
+
+    <!-- ============ 04 — BAR & KITCHEN (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-gastro" id="bar">
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">04</span><span data-i18n="bar.kicker">Bar &amp; Kitchen</span></p>
+        <h2 class="headline">
+          <span class="headline-line" data-i18n="bar.h1">Fourteen metres of bar.</span>
+          <span class="headline-line accent" data-i18n="bar.h2">Eight lanes. In that order.</span>
+        </h2>
+        <p class="gastro-copy" data-i18n="bar.copy">
+          Wood-fired pizza, a smash burger, wings with too much sauce, and a plate of fries built for
+          six people to argue over. Order from the lane — there's a button by the ball return, and it
+          has been pressed forty-one thousand times. The kitchen closes at 22:30. The bar does not.
+        </p>
+        <ul class="cocktail-list" role="list">
+          <li class="cocktail" data-hover>
+            <span class="cocktail-name">Seven–Ten Split</span>
+            <span class="cocktail-desc" data-i18n="bar.d1">Mezcal and rye, split down the middle with green Chartreuse and lime</span>
+          </li>
+          <li class="cocktail" data-hover>
+            <span class="cocktail-name">The Three Hundred</span>
+            <span class="cocktail-desc" data-i18n="bar.d2">Berlin dry gin, a whisper of vermouth, olive-oil washed. Twelve strikes in a row of a drink</span>
+          </li>
+          <li class="cocktail" data-hover>
+            <span class="cocktail-name">Velvet Rope</span>
+            <span class="cocktail-desc" data-i18n="bar.d3">Blackberry, red vermouth, lemon, something cold and sparkling. Gets in anywhere</span>
+          </li>
+          <li class="cocktail" data-hover>
+            <span class="cocktail-name">Lane Oil</span>
+            <span class="cocktail-desc" data-i18n="bar.d4">Rye, oloroso, house cola bitters, one big rock. Tastes nothing like the real thing</span>
+          </li>
+          <li class="cocktail" data-hover>
+            <span class="cocktail-name">Gutterball</span>
+            <span class="cocktail-desc" data-i18n="bar.d5">Grapefruit, saline, bitter tonic. Zero proof — and it outsells its parent on Sundays</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 05 — HOUSE LEAGUE (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-league" id="league">
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">05</span><span data-i18n="league.kicker">Mondays belong to the house</span></p>
+        <h2 class="headline">
+          <span class="headline-line" data-i18n="league.h1">One night a week the bar</span>
+          <span class="headline-line accent" data-i18n="league.h2">shuts up and the lanes talk.</span>
+        </h2>
+        <div class="league-copy">
+          <p data-i18n="league.copy">
+            The house league has run on Monday nights since 1974, through three owners and one fire.
+            Sixteen weeks, teams of four, 19:30 sharp, doors closed to everybody else. It is the
+            reason we still run free-fall pinsetters instead of strings — the league would leave, and
+            honestly, so would we.
+          </p>
+          <dl class="league-facts">
+            <div>
+              <dt data-i18n="league.f1">Three games and shoes</dt>
+              <dd>15,00&nbsp;€</dd>
+            </div>
+            <div>
+              <dt data-i18n="league.f2">Names on the brass plate</dt>
+              <dd>41</dd>
+            </div>
+            <div>
+              <dt data-i18n="league.f3">Bowlers needed to start a team</dt>
+              <dd>8</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- The scoresheet writes itself as you scroll (built by sections.js) -->
+        <div class="scoresheet" data-fx="scoresheet" aria-hidden="true"></div>
+        <p class="u-visually-hidden" data-i18n="league.sr">
+          A perfect game, frame by frame: twelve strikes, three hundred points.
+        </p>
+
+        <p class="league-note" data-i18n="league.note">
+          Handicap scoring, so being bad is not a disqualification. Being late is.
+        </p>
+        <a class="btn btn-league" href="mailto:play@velvetsplit.de?subject=House%20league" data-i18n="league.cta" data-hover data-magnetic>Join the waiting list</a>
+      </div>
+    </section>
+
+    <!-- ============ 06 — HOURS (owned by: sections.js / sections.css) ============ -->
+    <section class="section section-zeiten" id="hours">
+      <div class="section-inner">
+        <p class="kicker"><span class="kicker-num">06</span><span data-i18n="hours.kicker">Hours</span></p>
+        <h2 class="headline">
+          <span class="headline-line" data-i18n="hours.h1">When does</span>
+          <span class="headline-line accent" data-i18n="hours.h2">the ball roll?</span>
+        </h2>
+        <dl class="hours">
+          <div class="hours-row hours-closed">
+            <dt data-i18n="hours.mon">Monday</dt>
+            <dd data-i18n="hours.monv">House league — closed</dd>
+          </div>
+          <div class="hours-row">
+            <dt data-i18n="hours.tue">Tuesday — Thursday</dt>
+            <dd>15:00 — 00:00</dd>
+          </div>
+          <div class="hours-row">
+            <dt data-i18n="hours.fri">Friday</dt>
+            <dd class="hours-open-end">15:00 — 03:00</dd>
+          </div>
+          <div class="hours-row">
+            <dt data-i18n="hours.sat">Saturday</dt>
+            <dd class="hours-open-end">12:00 — 03:00</dd>
+          </div>
+          <div class="hours-row">
+            <dt data-i18n="hours.sun">Sunday</dt>
+            <dd>12:00 — 22:00</dd>
+          </div>
+        </dl>
+
+        <div class="know">
+          <h3 class="know-title" data-i18n="hours.knowTitle">Good to know</h3>
+          <ul class="know-list" role="list">
+            <li data-i18n="hours.n1">The kitchen closes at 22:30, Sundays at 21:00. The bar keeps going.</li>
+            <li data-i18n="hours.n2">Last lane goes out sixty minutes before close. Last game sold 01:30 on Fri &amp; Sat.</li>
+            <li data-i18n="hours.n3">18+ from 21:00, ID every night. We card people we have known for years.</li>
+            <li data-i18n="hours.n4">Bowling shoes only on the lanes — the maple is fifty years old.</li>
+            <li data-i18n="hours.n5">We hold a reserved lane for fifteen minutes, then it goes back on the board.</li>
+            <li data-i18n="hours.n6">24 &amp; 25 December closed. 31 December ticketed, from 20:00.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / FOOTER (owned by: sections.js / sections.css) ============ -->
+    <footer class="section section-kontakt" id="contact">
+      <div class="section-inner">
+        <h2 class="kontakt-headline">
+          <span class="headline-line" data-i18n="contact.h1">Second courtyard.</span>
+          <span class="headline-line accent" data-i18n="contact.h2">Follow the light.</span>
+        </h2>
+        <div class="kontakt-cta">
+          <a class="btn btn-primary" href="tel:+493055781907" data-i18n="contact.ctaCall" data-hover data-magnetic>Book a lane</a>
+          <a class="btn btn-ghost" href="mailto:play@velvetsplit.de" data-i18n="contact.ctaMail" data-hover>Send an email</a>
+        </div>
+        <div class="kontakt-grid">
+          <div class="kontakt-col">
+            <h3 data-i18n="contact.colAddress">Address</h3>
+            <p>Köpenicker Straße 174<br />10997 Berlin-Kreuzberg</p>
+            <a href="https://maps.google.com/?q=K%C3%B6penicker+Stra%C3%9Fe+174,+10997+Berlin" target="_blank" rel="noopener" data-i18n="contact.route" data-hover>Get directions ↗</a>
+          </div>
+          <div class="kontakt-col">
+            <h3 data-i18n="contact.colContact">Contact</h3>
+            <p>
+              <a href="tel:+493055781907" data-hover>+49 30 5578 1907</a><br />
+              <a href="mailto:play@velvetsplit.de" data-hover>play@velvetsplit.de</a><br />
+              <a href="mailto:groups@velvetsplit.de" data-hover>groups@velvetsplit.de</a>
+            </p>
+          </div>
+          <div class="kontakt-col">
+            <h3>Social</h3>
+            <p>
+              <a href="#" data-hover>Instagram ↗</a><br />
+              <a href="#" data-hover>TikTok ↗</a><br />
+              <a href="#" data-hover>Spotify ↗</a>
+            </p>
+          </div>
+        </div>
+        <div class="footer-giant" aria-hidden="true">Split</div>
+        <div class="footer-legal">
+          <span class="lockup lockup-sm">Velvet<em>Split</em></span>
+          <span data-i18n="contact.legal">© 2026 Velvet Split — a fictional venue, built as a design demo</span>
+          <span class="footer-legal-links">
+            <a href="#" data-i18n="contact.impressum" data-hover>Impressum</a>
+            <a href="#" data-i18n="contact.privacy" data-hover>Privacy</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

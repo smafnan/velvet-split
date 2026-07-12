@@ -1,0 +1,25 @@
+{
+  "name": "velvet-split",
+  "version": "1.0.0",
+  "description": "Velvet Split \u2014 a fictional Berlin bowling venue. Scroll-driven 3D concept site.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.25",
+    "motion": "^12.42.2",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "vite": "^8.1.4",
+    "vite-plugin-singlefile": "^2.3.3"
+  }
+}

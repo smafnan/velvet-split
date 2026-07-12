@@ -1,0 +1,1045 @@
+/* ============================================================
+   COTTBUS BOWLING — sections.css
+   Owned by: sections agent.
+   Layout + styling for every section below the hero:
+   intro, preise, events, gastro, zeiten, kontakt, marquee.
+   Builds on tokens/type/buttons from base.css.
+   ============================================================ */
+
+/* Slide-in entrances start translated sideways — the page must never
+   grow a horizontal scrollbar from those pre-animation offsets. */
+.section-preise,
+.section-gastro,
+.section-zeiten {
+  overflow-x: clip;
+}
+
+/* ============ Shared: JS line-mask reveal scaffolding ============ */
+
+.line-mask {
+  overflow: clip;
+}
+
+.line-inner {
+  display: block;
+}
+
+/* ============================================================
+   01 — INTRO / DAS CENTER
+   ============================================================ */
+
+.section-intro {
+  overflow: clip;
+  /* transparent so the ambient background's slow light drift shows through */
+}
+
+.headline-intro {
+  max-width: 16em;
+}
+
+.intro-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro-copy > p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ink-dim);
+  max-width: 34rem;
+}
+
+.intro-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.intro-features li {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  background: rgba(18, 21, 29, 0.5);
+}
+
+/* ---- Stats / scoreboard ---- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.stat {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.stat-value {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stat-digit {
+  display: block;
+  height: 1em;
+  overflow: clip;
+}
+
+.stat-digit-reel {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-digit-reel span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---- Scattered pins decoration (JS-built) ---- */
+
+.fx-pin {
+  position: absolute;
+  width: clamp(26px, 3vw, 42px);
+  color: var(--ink-faint);
+}
+
+.fx-pin svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .fx-pin {
+    display: none;
+  }
+}
+
+/* ---- Marquee (full-bleed strip at section bottom) ---- */
+
+.marquee {
+  overflow: hidden;
+  margin: clamp(4rem, 9vw, 7rem) calc(var(--gutter) * -1)
+    calc(clamp(5rem, 12vw, 10rem) * -1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.marquee-track span {
+  flex: 0 0 auto;
+}
+
+/* ============================================================
+   02 — PREISE
+   ============================================================ */
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  perspective: 1200px;
+}
+
+.price-card {
+  position: relative;
+  background: var(--bg-2);
+  border: 1px solid var(--bg-3);
+  border-radius: 1.25rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  overflow: clip;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.price-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 0%, var(--amber-soft), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .price-card:hover {
+    border-color: rgba(232, 163, 61, 0.45);
+    box-shadow: 0 20px 50px -24px rgba(232, 163, 61, 0.22);
+  }
+
+  .price-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.price-card-featured {
+  border-color: rgba(232, 163, 61, 0.55);
+  background: linear-gradient(180deg, rgba(232, 163, 61, 0.09), transparent 55%),
+    var(--bg-2);
+  box-shadow: 0 0 0 1px rgba(232, 163, 61, 0.12),
+    0 24px 60px -30px rgba(232, 163, 61, 0.28);
+}
+
+.price-card-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.price-card-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+}
+
+.price-num {
+  display: inline-flex;
+  overflow: clip;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.price-num .digit {
+  display: inline-block;
+}
+
+.price-cur {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1;
+  color: var(--amber);
+}
+
+.price-card-note {
+  margin-top: 0.6rem;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-faint);
+}
+
+.price-footnote {
+  margin-top: 1.5rem;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+}
+
+/* ---- Kids specials ---- */
+
+.kids {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  max-width: 46rem;
+}
+
+.kids-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.kids-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  min-height: 44px;
+}
+
+.kids-desc {
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.kids-dots {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted rgba(242, 239, 230, 0.22);
+  transform-origin: left center;
+  align-self: flex-end;
+  margin-bottom: 0.45em;
+}
+
+.kids-price {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   03 — EVENTS / DISCO BOWLING
+   ============================================================ */
+
+.section-events {
+  overflow: clip;
+  transition: background-color 1.4s var(--ease-inout);
+}
+
+.section-events.is-disco {
+  background-color: #130b21;
+}
+
+/* Neon headline */
+.headline-neon .accent {
+  color: var(--neon-2);
+}
+
+.headline-neon.is-lit .headline-line {
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.4), 0 0 70px rgba(168, 85, 247, 0.22);
+}
+
+.headline-neon.is-lit .accent {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45), 0 0 70px rgba(34, 211, 238, 0.25);
+}
+
+.events-copy {
+  max-width: 38rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  color: var(--ink-dim);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.event-card {
+  background: rgba(18, 21, 29, 0.72);
+  border: 1px solid var(--bg-3);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.event-card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.event-card p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--ink-dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .event-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25),
+      0 18px 50px -20px rgba(168, 85, 247, 0.35);
+  }
+}
+
+/* Disco atmosphere (JS-built inside [data-fx="disco"]) */
+
+.fx-blob {
+  position: absolute;
+  border-radius: 50%;
+  /* no filter: the radial-gradient falloff already reads as glow — a 70px
+     blur here doubled the raster cost on weak GPUs for no visible gain */
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.fx-blob-violet {
+  top: 6%;
+  left: -8%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.32), transparent 70%);
+  opacity: 0.28;
+}
+
+.fx-blob-cyan {
+  top: auto;
+  bottom: 2%;
+  right: -6%;
+  left: auto;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 70%);
+  opacity: 0.22;
+}
+
+.fx-blob-small {
+  top: auto;
+  bottom: 14%;
+  left: 36%;
+  width: 20rem;
+  height: 20rem;
+  opacity: 0.16;
+}
+
+.fx-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170vmax;
+  height: 170vmax;
+  margin: -85vmax 0 0 -85vmax;
+  will-change: transform;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(168, 85, 247, 0.05) 8deg,
+    transparent 20deg,
+    transparent 180deg,
+    rgba(34, 211, 238, 0.04) 190deg,
+    transparent 204deg
+  );
+}
+
+@media (max-width: 767px) {
+  .fx-blob-violet {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .fx-blob-cyan {
+    width: 17rem;
+    height: 17rem;
+  }
+
+  .fx-blob-small {
+    display: none;
+  }
+}
+
+/* ============================================================
+   04 — GASTRO / BAR & KÜCHE
+   ============================================================ */
+
+.gastro-copy {
+  max-width: 40rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.gastro-copy .word {
+  display: inline-block;
+}
+
+.cocktail-list {
+  max-width: 46rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.cocktail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 2rem;
+  padding: 1.1rem 0.75rem;
+  min-height: 44px;
+}
+
+.cocktail::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 140% at 18% 50%, var(--amber-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  pointer-events: none;
+}
+
+.cocktail-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transition: transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.cocktail-desc {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-faint);
+  text-align: right;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.cocktail-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cocktail:hover::before {
+    opacity: 1;
+  }
+
+  .cocktail:hover .cocktail-name {
+    transform: translateX(8px);
+    color: var(--amber);
+  }
+
+  .cocktail:hover .cocktail-desc {
+    color: var(--ink-dim);
+  }
+}
+
+.btn-gastro,
+.btn-events {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.btn-gastro {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* ============================================================
+   05 — ÖFFNUNGSZEITEN
+   ============================================================ */
+
+.hours {
+  max-width: 56rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hours-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.2vw, 1.7rem) 0;
+}
+
+.hours-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.hours-row dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.hours-row dd {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hours-open-end {
+  color: var(--amber);
+  animation: hours-pulse 3s var(--ease-inout) infinite;
+}
+
+@keyframes hours-pulse {
+  /* opacity-only: composited, no per-frame text-shadow repaint */
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.hours-closed {
+  opacity: 1;
+}
+
+.hours-closed dt {
+  color: var(--ink-dim);
+}
+
+/* the long "derzeit geschlossen" value collides with its day label in the
+   two-column row on narrow screens — stack the closed row instead */
+@media (max-width: 560px) {
+  .hours-closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hours-closed dd {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+.hours-closed dd {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  align-self: center;
+}
+
+/* ============================================================
+   06 — KONTAKT / FOOTER
+   ============================================================ */
+
+.section-kontakt {
+  overflow: clip;
+  background: var(--bg-0);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.kontakt-headline {
+  font-size: clamp(3.75rem, 13vw, 12rem);
+}
+
+.kontakt-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.kontakt-col h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.75rem;
+}
+
+.kontakt-col p {
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.kontakt-col a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.kontakt-col a:hover {
+  color: var(--amber);
+}
+
+.footer-giant {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(5rem, 17.5vw, 16rem);
+  line-height: 0.82;
+  white-space: nowrap;
+  width: max-content;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 239, 230, 0.12);
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.footer-legal span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-legal-links {
+  gap: 1.25rem;
+}
+
+.footer-legal a {
+  display: inline-block;
+  padding: 0.65rem 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer-legal a:hover {
+  color: var(--amber);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 899px) {
+  .intro-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .price-grid {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kontakt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cocktail {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .cocktail-desc {
+    text-align: left;
+  }
+
+  .hours-row dd {
+    font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+  }
+}
+
+/* ============================================================
+   05 — HOUSE LEAGUE  (the scoresheet writes itself)
+   The one flat, typographic beat in the site: no 3D, no neon.
+   ============================================================ */
+
+.section-league {
+  overflow-x: clip;
+}
+
+.league-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.league-copy > p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ink-dim);
+  max-width: 36rem;
+}
+
+.league-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.league-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.league-facts dt {
+  font-size: 0.9375rem;
+  color: var(--ink-dim);
+}
+
+.league-facts dd {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--uv-lite);
+  white-space: nowrap;
+}
+
+/* ---- the scoresheet ---- */
+
+.scoresheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.frame {
+  border-right: 1px solid var(--line);
+  padding: 0.55rem 0.35rem 0.4rem;
+  min-width: 0;
+}
+
+.frame:last-of-type {
+  border-right: 0;
+}
+
+.frame-num {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+
+.frame-rolls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.roll {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.frame-total {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  line-height: 1;
+  color: var(--uv-lite);
+}
+
+.scoresheet-finale {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(0.75rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(90deg, transparent, var(--uv-soft));
+}
+
+.finale-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.finale-score {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.league-note {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--ink-faint);
+  max-width: 42rem;
+}
+
+.btn-league {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+@media (max-width: 860px) {
+  .league-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Ten frames across a phone is unreadable, so the sheet folds to five
+     columns and runs as two rows — which is exactly how a paper scoresheet
+     is folded on a lane anyway. */
+  .scoresheet {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .frame:nth-of-type(5) {
+    border-right: 0;
+  }
+
+  .frame:nth-of-type(-n + 5) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roll {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+
+/* ============================================================
+   Shared additions for this build
+   ============================================================ */
+
+.section-lede {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--ink-dim);
+}
+
+.price-card-when {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  min-height: 2.4em;
+}
+
+/* ---- "Good to know" — the house rules band under the hours ---- */
+
+.know {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.know-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.know-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.9rem clamp(2rem, 4vw, 3.5rem);
+  max-width: 68rem;
+}
+
+.know-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.know-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--uv);
+}

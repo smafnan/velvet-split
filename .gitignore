@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-artifact/
+.DS_Store
+*.log
+
+# Netlify CLI state
+.netlify/
