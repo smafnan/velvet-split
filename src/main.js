@@ -1,5 +1,5 @@
 /**
- * COTTBUS BOWLING — main.js (integrator-owned)
+ * VELVET SPLIT — main.js (integrator-owned)
  * Boot order and the shared context object passed to every module.
  *
  * Module contracts (each module owns exactly its listed files):

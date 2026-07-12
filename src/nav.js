@@ -1,5 +1,5 @@
 /**
- * COTTBUS BOWLING — nav.js
+ * VELVET SPLIT — nav.js
  * Fixed glass nav bar: hide/reveal on scroll direction, scrollspy
  * ink underline, magnetic CTAs, burger + fullscreen menu overlay.
  * Receives ctx = { gsap, ScrollTrigger, lenis, reduceMotion, isTouch, isMobile }.

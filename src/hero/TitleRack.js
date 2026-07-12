@@ -9,7 +9,7 @@
  *     the browser synthesises nothing and Canvas2D hands back the very same
  *     outlines the DOM headline is set in
  *   - the same tracking (.headline is letter-spacing: -0.015em)
- *   - the same two-tone treatment: COTTBUS solid, BOWLING outlined
+ *   - the same two-tone treatment: VELVET solid, SPLIT outlined
  *     (.hero-title-line:last-child is -webkit-text-stroke on transparent)
  *
  * Each letter is an alpha-masked plane of UNIT HEIGHT — geometry is

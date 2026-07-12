@@ -1,5 +1,5 @@
 /* ============================================================
-   COTTBUS BOWLING — sections.css
+   VELVET SPLIT — sections.css
    Owned by: sections agent.
    Layout + styling for every section below the hero:
    intro, preise, events, gastro, zeiten, kontakt, marquee.
@@ -207,8 +207,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .price-card:hover {
-    border-color: rgba(232, 163, 61, 0.45);
-    box-shadow: 0 20px 50px -24px rgba(232, 163, 61, 0.22);
+    border-color: rgba(110, 59, 255, 0.45);
+    box-shadow: 0 20px 50px -24px rgba(110, 59, 255, 0.22);
   }
 
   .price-card:hover::after {
@@ -217,11 +217,11 @@
 }
 
 .price-card-featured {
-  border-color: rgba(232, 163, 61, 0.55);
-  background: linear-gradient(180deg, rgba(232, 163, 61, 0.09), transparent 55%),
+  border-color: rgba(110, 59, 255, 0.55);
+  background: linear-gradient(180deg, rgba(110, 59, 255, 0.09), transparent 55%),
     var(--bg-2);
-  box-shadow: 0 0 0 1px rgba(232, 163, 61, 0.12),
-    0 24px 60px -30px rgba(232, 163, 61, 0.28);
+  box-shadow: 0 0 0 1px rgba(110, 59, 255, 0.12),
+    0 24px 60px -30px rgba(110, 59, 255, 0.28);
 }
 
 .price-card-title {
@@ -343,11 +343,11 @@
 }
 
 .headline-neon.is-lit .headline-line {
-  text-shadow: 0 0 18px rgba(168, 85, 247, 0.4), 0 0 70px rgba(168, 85, 247, 0.22);
+  text-shadow: 0 0 18px rgba(110, 59, 255, 0.4), 0 0 70px rgba(110, 59, 255, 0.22);
 }
 
 .headline-neon.is-lit .accent {
-  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45), 0 0 70px rgba(34, 211, 238, 0.25);
+  text-shadow: 0 0 18px rgba(34, 245, 255, 0.45), 0 0 70px rgba(34, 245, 255, 0.25);
 }
 
 .events-copy {
@@ -391,9 +391,9 @@
 @media (hover: hover) and (pointer: fine) {
   .event-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(168, 85, 247, 0.5);
-    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25),
-      0 18px 50px -20px rgba(168, 85, 247, 0.35);
+    border-color: rgba(110, 59, 255, 0.5);
+    box-shadow: 0 0 0 1px rgba(110, 59, 255, 0.25),
+      0 18px 50px -20px rgba(110, 59, 255, 0.35);
   }
 }
 
@@ -413,7 +413,7 @@
   left: -8%;
   width: 34rem;
   height: 34rem;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(110, 59, 255, 0.32), transparent 70%);
   opacity: 0.28;
 }
 
@@ -424,7 +424,7 @@
   left: auto;
   width: 30rem;
   height: 30rem;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(34, 245, 255, 0.28), transparent 70%);
   opacity: 0.22;
 }
 
@@ -448,10 +448,10 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(168, 85, 247, 0.05) 8deg,
+    rgba(110, 59, 255, 0.05) 8deg,
     transparent 20deg,
     transparent 180deg,
-    rgba(34, 211, 238, 0.04) 190deg,
+    rgba(34, 245, 255, 0.04) 190deg,
     transparent 204deg
   );
 }

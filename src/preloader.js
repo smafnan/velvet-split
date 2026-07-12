@@ -1,5 +1,5 @@
 /**
- * COTTBUS BOWLING — preloader.js
+ * VELVET SPLIT — preloader.js
  * Line-art bowling ball rolls along a baseline toward three pins,
  * the counter tracks real readiness (fonts + window load, 3.5s cap,
  * min 1.4s on screen), the strike lands on "100", the pins scatter,

@@ -1,5 +1,5 @@
 /**
- * COTTBUS BOWLING — cursor.js
+ * VELVET SPLIT — cursor.js
  * Bowling-ball cursor for fine pointers (only called when !ctx.isTouch).
  * Glossy disc with three finger holes and a fixed specular arc; the
  * hole group rotates with accumulated horizontal travel so the ball
@@ -31,7 +31,7 @@ const CURSOR_MARKUP =
   '<circle cx="15.3" cy="13.7" r="1.25"/>' +
   '</g>' +
   '<path class="c-spec" d="M 7.2 9.4 A 8.8 8.8 0 0 1 12.8 5.4" fill="none" stroke="rgba(242,239,230,0.6)" stroke-width="1.4" stroke-linecap="round"/>' +
-  `<circle class="c-dot" cx="${CENTER}" cy="${CENTER}" r="2.2" fill="#e8a33d"/>` +
+  `<circle class="c-dot" cx="${CENTER}" cy="${CENTER}" r="2.2" fill="#a98bff"/>` +
   '</svg>' +
   '</div>'
 
