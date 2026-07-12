@@ -339,7 +339,7 @@ export function initHero(ctx) {
   // The glyphs are drawn to canvas, so the face must be loaded first.
   const fontReady = document.fonts
     ? document.fonts
-        .load("400 180px 'Archivo Black'")
+        .load("400 180px 'Kessel 205'")
         .catch(() => {})
         .then(() => document.fonts.ready)
         .catch(() => {})

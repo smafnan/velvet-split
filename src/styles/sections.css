@@ -207,8 +207,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .price-card:hover {
-    border-color: rgba(110, 59, 255, 0.45);
-    box-shadow: 0 20px 50px -24px rgba(110, 59, 255, 0.22);
+    border-color: var(--gold-hair);
+    box-shadow: 0 20px 50px -24px rgba(74, 52, 128, 0.45);
   }
 
   .price-card:hover::after {
@@ -217,11 +217,11 @@
 }
 
 .price-card-featured {
-  border-color: rgba(110, 59, 255, 0.55);
-  background: linear-gradient(180deg, rgba(110, 59, 255, 0.09), transparent 55%),
+  border-color: var(--gold-hair);
+  background: linear-gradient(180deg, rgba(201, 169, 97, 0.08), transparent 55%),
     var(--bg-2);
-  box-shadow: 0 0 0 1px rgba(110, 59, 255, 0.12),
-    0 24px 60px -30px rgba(110, 59, 255, 0.28);
+  box-shadow: 0 0 0 1px rgba(201, 169, 97, 0.14),
+    0 24px 60px -30px rgba(74, 52, 128, 0.5);
 }
 
 .price-card-title {
@@ -317,6 +317,7 @@
 
 .kids-price {
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-weight: 400;
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
   line-height: 1;
@@ -334,7 +335,7 @@
 }
 
 .section-events.is-disco {
-  background-color: #130b21;
+  background-color: #180f2c; /* deep royal velvet */
 }
 
 /* Neon headline */
@@ -343,7 +344,7 @@
 }
 
 .headline-neon.is-lit .headline-line {
-  text-shadow: 0 0 18px rgba(110, 59, 255, 0.4), 0 0 70px rgba(110, 59, 255, 0.22);
+  text-shadow: 0 0 20px rgba(201, 169, 97, 0.28), 0 0 70px rgba(74, 52, 128, 0.4);
 }
 
 .headline-neon.is-lit .accent {
@@ -391,9 +392,9 @@
 @media (hover: hover) and (pointer: fine) {
   .event-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(110, 59, 255, 0.5);
-    box-shadow: 0 0 0 1px rgba(110, 59, 255, 0.25),
-      0 18px 50px -20px rgba(110, 59, 255, 0.35);
+    border-color: rgba(74, 52, 128, 0.5);
+    box-shadow: 0 0 0 1px rgba(74, 52, 128, 0.25),
+      0 18px 50px -20px rgba(74, 52, 128, 0.35);
   }
 }
 
@@ -413,7 +414,7 @@
   left: -8%;
   width: 34rem;
   height: 34rem;
-  background: radial-gradient(circle, rgba(110, 59, 255, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(74, 52, 128, 0.5), transparent 70%);
   opacity: 0.28;
 }
 
@@ -448,7 +449,7 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(110, 59, 255, 0.05) 8deg,
+    rgba(74, 52, 128, 0.05) 8deg,
     transparent 20deg,
     transparent 180deg,
     rgba(34, 245, 255, 0.04) 190deg,
@@ -847,7 +848,7 @@
 .league-facts dd {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  color: var(--uv-lite);
+  color: var(--gold-lite);
   white-space: nowrap;
 }
 
@@ -913,7 +914,7 @@
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.7vw, 1.5rem);
   line-height: 1;
-  color: var(--uv-lite);
+  color: var(--gold-lite);
 }
 
 .scoresheet-finale {
@@ -924,7 +925,7 @@
   gap: 1rem;
   padding: clamp(1rem, 2.5vw, 1.75rem) clamp(0.75rem, 2vw, 1.5rem);
   border-top: 1px solid var(--line);
-  background: linear-gradient(90deg, transparent, var(--uv-soft));
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
 }
 
 .finale-label {
@@ -1041,5 +1042,5 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--uv);
+  background: var(--gold);
 }

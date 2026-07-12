@@ -11,6 +11,9 @@ present themselves.
 
 **Live:** https://velvet-split.netlify.app
 
+Ink and bone, deep royal velvet, and a single champagne-gold accent. Cyan appears in exactly
+one place — the lane's own edge lighting, and the section where that lighting takes the page.
+
 ---
 
 ## The hero
@@ -51,10 +54,15 @@ fullscreen menu, an EN/DE language switch, and a preloader that bowls a strike a
 - [GSAP + ScrollTrigger](https://gsap.com) — scroll choreography
 - [Lenis](https://lenis.darkroom.engineering) — smooth scrolling
 
-Type is [Archivo Black](https://fonts.google.com/specimen/Archivo+Black) and
-[Barlow](https://fonts.google.com/specimen/Barlow). Archivo Black is a single static cut,
-which matters: the 3D title is rasterised to a canvas from the same font the HTML heading
-uses, and a variable width axis would have made the two disagree.
+Display type is **Kessel 205 Bold**, with [Barlow](https://fonts.google.com/specimen/Barlow)
+for body text. Kessel is a single static cut, which matters here: the 3D title is rasterised
+to a canvas from the same font the HTML heading uses, and a variable width axis would have
+made the two disagree — the letters that shatter have to be the letters you were reading.
+
+> **Font licensing:** the Kessel web files in `public/fonts/` came from a third-party
+> converter. If you fork this, swap the display face for one you hold a licence to —
+> [Archivo Black](https://fonts.google.com/specimen/Archivo+Black) is a close, free
+> substitute and is already wired up as the fallback.
 
 ## Develop
 

@@ -145,7 +145,7 @@ export function initSections(ctx) {
   const PIN_SVG =
     '<svg viewBox="0 0 24 60" fill="none" xmlns="http://www.w3.org/2000/svg">' +
     '<path d="M12 2c3.2 0 5.4 2.6 5.4 6 0 2.9-1.5 5.3-2.4 8-.7 2.2-.6 4.6.5 7 1.7 3.7 4 6.9 4 12 0 8-3.3 13-7.5 13S4.5 43 4.5 35c0-5.1 2.3-8.3 4-12 1.1-2.4 1.2-4.8.5-7-.9-2.7-2.4-5.1-2.4-8 0-3.4 2.2-6 5.4-6Z" stroke="currentColor" stroke-width="1.3"/>' +
-    '<path d="M7.9 20.5h8.2M7.5 24h9" stroke="#a98bff" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>' +
+    '<path d="M7.9 20.5h8.2M7.5 24h9" stroke="#c9a961" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>' +
     '</svg>'
 
   const PIN_LAYOUT = [
@@ -286,7 +286,7 @@ export function initSections(ctx) {
       const flash = (el) =>
         gsap.fromTo(
           el,
-          { color: '#a98bff' },
+          { color: '#c9a961' },
           { color: '#ede7da', duration: 0.7, ease: 'power2.out', clearProps: 'color' }
         )
 

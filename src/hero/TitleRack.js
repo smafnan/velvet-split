@@ -5,9 +5,9 @@
  * the DOM <h1> (HeroScene hides it), so it has to be typographically identical
  * to it — otherwise the swap is visible. That means:
  *   - the same face at its true width and weight (no stretching, no fake bold);
- *     'Archivo Black' is a single static cut — one weight, no width axis — so
- *     the browser synthesises nothing and Canvas2D hands back the very same
- *     outlines the DOM headline is set in
+ *     'Kessel 205' is a single static cut declared across the full weight and
+ *     stretch range in base.css, so the browser synthesises nothing and Canvas2D
+ *     hands back the very same outlines the DOM headline is set in
  *   - the same tracking (.headline is letter-spacing: -0.015em)
  *   - the same two-tone treatment: VELVET solid, SPLIT outlined
  *     (.hero-title-line:last-child is -webkit-text-stroke on transparent)
@@ -34,11 +34,11 @@ const ROWS = [
 ]
 
 const SIZE = 200 // px the glyphs are rasterised at
-const TRACKING_EM = -0.02 // == .headline's letter-spacing
+const TRACKING_EM = -0.015 // == .headline's letter-spacing
 const OUTLINE_PX = 2.6 // stroke for the outlined row, at SIZE
 const ROW_LEADING = 1.32 // baseline-to-baseline, in CAP heights
 
-const FONT = `400 ${SIZE}px 'Archivo Black', 'Arial Black', sans-serif`
+const FONT = `400 ${SIZE}px 'Kessel 205', 'Archivo Black', 'Arial Black', sans-serif`
 
 /* deterministic PRNG — the scatter art direction must not change per reload */
 function mulberry32(a) {

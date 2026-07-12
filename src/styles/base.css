@@ -5,13 +5,28 @@
    nav/preloader/cursor/menu styles in overlays.css.
    ============================================================ */
 
+/* Kessel 205 Bold — the display face, self-hosted. One static cut declared over
+   the full weight/stretch range: the browser therefore synthesises nothing, and
+   the 3D title (rasterised to canvas from this same family) matches the DOM
+   headline outline for outline. */
+@font-face {
+  font-family: 'Kessel 205';
+  src: url('/fonts/kessel-205-bold.woff2') format('woff2'),
+       url('/fonts/kessel-205-bold.woff') format('woff');
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* ---- Surfaces (never pure black — OLED smear / cheap look) ---- */
-  --bg-0: #08080c;   /* ink — hero void, preloader. Blue-black, never warm */
-  --bg-1: #0b0b11;   /* page background */
-  --bg-2: #12121a;   /* slate — raised surfaces, cards */
-  --bg-3: #1a1a24;   /* hover surfaces */
-  --velvet: #221533; /* the only warm darkness in the system — section washes */
+  --bg-0: #08070c;   /* ink — hero void, preloader */
+  --bg-1: #0c0a12;   /* page background, faintly violet-biased rather than neutral */
+  --bg-2: #16111f;   /* raised surfaces, cards — royal-tinted, not grey */
+  --bg-3: #211a2f;   /* hover surfaces */
+  --velvet: #2c1d55; /* deep royal purple — section washes, the featured card */
+  --velvet-deep: #190f2e;
 
   /* ---- Ink ---- */
   --ink: #ede7da;                        /* bone. Never #fff: it buzzes at display sizes */
@@ -19,32 +34,36 @@
   --ink-faint: rgba(237, 231, 218, 0.48); /* ≥4.5:1 on the bg surfaces — used on real text */
   --line: rgba(237, 231, 218, 0.13);
 
-  /* ---- ONE brand accent. Discipline is the whole look: monochrome + ultraviolet. ---- */
-  --uv: #6e3bff;                 /* CTAs, active states, the ball's emissive core */
-  --uv-lite: #a98bff;            /* the same accent as TYPE — passes contrast where #6e3bff won't */
-  --uv-soft: rgba(110, 59, 255, 0.18);
-  --uv-deep: #2a1160;            /* takeover / deep shadow tone */
-  --chrome: #c0c6d2;             /* specular tint — the ball and the footer's outlined word */
+  /* ---- ONE brand accent: champagne gold on royal velvet. ----
+     Restraint is the whole look. Gold carries every accent in the interface;
+     royal purple carries the surfaces underneath it. */
+  --gold: #c9a961;               /* CTAs, active states, every accented line of type */
+  --gold-lite: #e2caa0;          /* the same accent, lifted — for hovers and large figures */
+  --gold-soft: rgba(201, 169, 97, 0.16);
+  --gold-hair: rgba(201, 169, 97, 0.32);
+  --royal: #4a3480;              /* the mid royal — borders, glows, the disco air */
+  --chrome: #c0c6d2;             /* specular tint — the footer's outlined word */
 
-  /* Cyan is NOT a brand colour. It is the lane lighting, and it is only allowed to
-     take over the page inside After Dark (section 03). */
+  /* Cyan is NOT a brand colour. It is the lane's own light — the one thing that
+     stays exactly as it was — and it is only allowed to take over the page inside
+     After Dark (section 03). */
   --cyan: #22f5ff;
-  --neon-1: #6e3bff;
+  --neon-1: #4a3480;
   --neon-2: #22f5ff;
 
-  /* legacy aliases kept so section styles keep resolving through the tokens */
-  --amber: var(--uv-lite);
-  --amber-soft: var(--uv-soft);
-  --red: var(--uv);
-  --red-deep: var(--uv-deep);
+  /* legacy aliases kept so the section styles keep resolving through the tokens */
+  --amber: var(--gold);
+  --amber-soft: var(--gold-soft);
+  --red: var(--gold);
+  --red-deep: var(--velvet-deep);
 
   /* ---- Typography ----
-     Display: Archivo Black — one static cut, so the DOM headline and the 3D title
-              rasterised to canvas resolve to exactly the same outlines (no width
-              axis to mismatch, no synthetic bold).
+     Display: Kessel 205 Bold — one static cut, so the DOM headline and the 3D
+              title rasterised to canvas resolve to exactly the same outlines
+              (no width axis to mismatch, no synthetic bold).
      Body:    Barlow (low-contrast grotesque, tabular figures for the price/score data)
      Accent:  Barlow italic (used for notes, ledes and menu descriptions) */
-  --font-display: 'Archivo Black', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --font-display: 'Kessel 205', 'Archivo Black', 'Arial Black', sans-serif;
   --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --font-accent: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
 
@@ -178,14 +197,14 @@ main {
 .ambient-orb-a {
   top: -110vmax;
   right: -70vmax;
-  background: radial-gradient(circle, rgba(110, 59, 255, 0.07), transparent 55%);
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.05), transparent 55%);
   animation: ambient-drift-a 74s ease-in-out infinite alternate;
 }
 
 .ambient-orb-b {
   bottom: -115vmax;
   left: -75vmax;
-  background: radial-gradient(circle, rgba(34, 245, 255, 0.035), transparent 55%);
+  background: radial-gradient(circle, rgba(74, 52, 128, 0.10), transparent 55%);
   animation: ambient-drift-b 92s ease-in-out infinite alternate;
 }
 
@@ -302,14 +321,14 @@ main {
 }
 
 .btn-primary {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--bg-0); /* dark on red clears AA; light ink on red was 3.6:1 */
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-0); /* ink on gold — comfortably past AA */
 }
 
 .btn-primary:hover {
-  background: var(--amber);
-  border-color: var(--amber);
+  background: var(--gold-lite);
+  border-color: var(--gold-lite);
   color: var(--bg-0);
 }
 

@@ -253,7 +253,7 @@
   /* near-opaque panel — a backdrop blur behind 88% black cost a full-screen
      per-frame filter pass for a barely visible effect on weak GPUs */
   background:
-    radial-gradient(60% 50% at 50% 112%, rgba(110, 59, 255, 0.09), transparent 70%),
+    radial-gradient(60% 50% at 50% 112%, rgba(201, 169, 97, 0.09), transparent 70%),
     rgba(7, 8, 11, 0.96);
   overflow-y: auto;
   overflow-x: clip;
@@ -440,7 +440,7 @@
 /* Over links/buttons: disc thins to an outlined ring + centered dot */
 .cursor.is-link .c-disc {
   fill-opacity: 0.08;
-  stroke: rgba(110, 59, 255, 0.9);
+  stroke: rgba(201, 169, 97, 0.9);
 }
 
 .cursor.is-link .c-rotor,
@@ -477,7 +477,7 @@
 
 .lockup em {
   font-style: normal;
-  color: var(--uv-lite);
+  color: var(--gold-lite);
 }
 
 .lockup::after {
@@ -486,7 +486,7 @@
   display: block;
   height: 1px;
   margin-top: 0.35em;
-  background: linear-gradient(90deg, var(--uv), transparent);
+  background: linear-gradient(90deg, var(--gold), transparent);
 }
 
 .nav-logo {
